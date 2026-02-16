@@ -149,4 +149,5 @@ ramadhan-planner/
 
 ## 👨‍🏫 Dosen Pengampu
 
-**Email Dosen**: [samso.supriyatna@gmail.com]
+**Nama**: Samso Supriyatna, S.Kom., M.Kom  
+**Email**: samso.supriyatna@gmail.com
