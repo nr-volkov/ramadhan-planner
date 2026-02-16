@@ -147,4 +147,6 @@ ramadhan-planner/
 ├── package.json
 └── README.md
 
-Email Dosen: [Samso_Supriyatna]
+## 👨‍🏫 Dosen Pengampu
+
+**Email Dosen**: [samso.supriyatna@gmail.com]
