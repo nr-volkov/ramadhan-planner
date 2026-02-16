@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Model User untuk authentication
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(255)
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  todos     Todo[]   // Relasi ke Todo
+  
+  @@map("users")
+}
+
+// Model Category untuk kategori todo
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  color     String?  @db.VarChar(50) // Warna untuk UI
+  createdAt DateTime @default(now())
+  
+  todos     Todo[]   // Relasi ke Todo
+  
+  @@map("categories")
+}
+
+// Model Todo untuk list kegiatan
+model Todo {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(255)
+  description String?  @db.Text
+  status      String   @default("pending") @db.VarChar(50) // pending, completed
+  priority    String?  @default("normal") @db.VarChar(50) // low, normal, high
+  dueDate     DateTime? // Tanggal deadline (misal: jadwal sholat, buka puasa, dll)
+  
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  categoryId  Int?
+  category    Category? @relation(fields: [categoryId], references: [id])
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("todos")
+}
