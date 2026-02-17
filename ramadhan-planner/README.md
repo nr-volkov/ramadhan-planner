@@ -1,3 +1,6 @@
+**Nama:** Ridho Wicaksono
+**NIM:** [241011700593]
+
 # 🌙 Ramadhan Planner
 
 Aplikasi To-Do List untuk membantu mengatur kegiatan selama bulan Ramadhan menggunakan **Express.js**, **JWT Authentication**, dan **MySQL** dengan Prisma ORM.
@@ -151,3 +154,4 @@ ramadhan-planner/
 
 **Nama**: Samso Supriyatna, S.Kom., M.Kom  
 **Email**: samso.supriyatna@gmail.com
+
